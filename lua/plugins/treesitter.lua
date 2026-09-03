@@ -1,6 +1,9 @@
 
 return { -- Highlight, edit, and navigate code
   'nvim-treesitter/nvim-treesitter',
+  -- Pinned to master: the `main` branch dropped `nvim-treesitter.configs` and
+  -- `parsers.ft_to_lang`, which telescope and render-markdown still call.
+  branch = 'master',
   build = ':TSUpdate',
   main = 'nvim-treesitter.configs', -- Sets main module to use for opts
   -- [[ Configure Treesitter ]] See `:help nvim-treesitter`

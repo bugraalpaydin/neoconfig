@@ -7,17 +7,19 @@ vim.wo.number = true -- Make line numbers default (default: false)
 vim.o.relativenumber = true -- Set relative numbered lines (default: false)
 vim.o.clipboard = 'unnamedplus' -- Sync clipboard between OS and Neovim. (default: '')
 vim.g.clipboard = {
-  name = 'WlClipboard',
+  name = 'tmuxClipboard',
   copy = {
-    ['+'] = 'wl-copy',
-    ['*'] = 'wl-copy',
+     ['+'] = 'xclip -selection clipboard',
+     ['*'] = 'xclip -selection primary',
   },
   paste = {
-    ['+'] = 'wl-paste',
-    ['*'] = 'wl-paste',
+     -- 'tr -d "\n"' parametresi sayesinde kelimelerin altına yeni satır eklenmesi engellenir
+     ['+'] = 'xclip -selection clipboard -o | tr -d "\\n"',
+     ['*'] = 'xclip -selection primary -o | tr -d "\\n"',
   },
-  cache_enabled = 0,
+  cache_enabled = 1,
 }
+
 vim.o.wrap = false -- Display lines as one long line (default: true)
 vim.o.linebreak = true -- Companion to wrap, don't split words (default: false)
 vim.o.mouse = 'a' -- Enable mouse mode (default: '')

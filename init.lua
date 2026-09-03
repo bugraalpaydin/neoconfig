@@ -28,9 +28,10 @@ require('lazy').setup({
     require 'plugins.vimbeegood',
     require 'plugins.neogen',
     require 'plugins.transparent',
-    require 'plugins.obsidian',
-    require 'plugins.render-markdown',
-    require 'plugins.markit'
+    require 'plugins.obsidian', 
+    -- require 'plugins.render-markdown',
+    require 'plugins.markit',
+    require 'plugins.lazygit'
 })
 
 
