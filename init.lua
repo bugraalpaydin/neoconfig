@@ -11,7 +11,6 @@ end --@diagnostic disable-next-line: undefined-field
 vim.opt.rtp:prepend(lazypath)
 
 vim.schedule(function()
-    vim.opt.clipboard = 'unnamedplus'
 end)
 
 require('lazy').setup({
